@@ -248,7 +248,15 @@ func (p *probe) contract(ctx context.Context, cs *mcp.ClientSession) {
 			p.fail(StepContract, "digest %s: %v", tool.Name, err)
 			return
 		}
-		live.Tools = append(live.Tools, snapshot.Tool{Name: tool.Name, DescriptionDigest: desc, InputSchemaDigest: d, InputSchema: tool.InputSchema})
+		lt := snapshot.Tool{Name: tool.Name, DescriptionDigest: desc, InputSchemaDigest: d, InputSchema: tool.InputSchema}
+		if tool.OutputSchema != nil {
+			if lt.OutputSchemaDigest, err = snapshot.Digest(tool.OutputSchema); err != nil {
+				p.fail(StepContract, "digest %s: %v", tool.Name, err)
+				return
+			}
+			lt.OutputSchema = tool.OutputSchema
+		}
+		live.Tools = append(live.Tools, lt)
 	}
 	caps := cs.InitializeResult().Capabilities
 	if caps != nil && caps.Resources != nil {
