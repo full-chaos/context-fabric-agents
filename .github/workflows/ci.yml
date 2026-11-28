@@ -52,7 +52,7 @@ jobs:
         run: go test -count=1 ./...
 
   test-windows-login:
-    # CHAOS-7028: the login helper (cmd/login, internal/devicelogin) is the
+    # The login helper (cmd/login, internal/devicelogin) is the
     # one asset this repo cross-compiles for Windows. A cross-compile alone
     # never proves the OS-specific paths (env-file shape, PowerShell
     # quoting, PATHEXT/.cmd resolution) actually work -- this job builds

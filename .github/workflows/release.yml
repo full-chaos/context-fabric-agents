@@ -124,7 +124,7 @@ jobs:
           build cursor cursor
           build vscode vscode
 
-      - name: Build cmd/login binaries (CHAOS-6235; CHAOS-7028 added Windows)
+      - name: Build cmd/login binaries (the one compiled release asset; Windows included)
         env:
           VERSION: ${{ needs.verify.outputs.version }}
           CGO_ENABLED: "0"
