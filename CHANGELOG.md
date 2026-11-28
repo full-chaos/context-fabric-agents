@@ -31,6 +31,14 @@ calls "major" bumps the minor digit instead (`0.x.0 -> 0.(x+1).0`), per semver's
 "anything may change" rule for `0.y.z`. The bump becomes a real major (`1.0.0+`) once the
 repo has shipped a `v1.0.0` release.
 
+## [Unreleased] - 0.4.2
+
+- `cmd/login`: Windows build (`windows/amd64`, `windows/arm64`, `.exe`), a
+  Windows-native credential-loading path (bare-token file + one printed
+  interactive command, since PowerShell's default `ExecutionPolicy` blocks
+  running a `.ps1` script), and a `windows-latest` CI job that runs the
+  helper's real unit tests. Docs, compatible fix.
+
 ## [Unreleased] - 0.4.1
 
 - The Dev Health skill and docs/usage.md describe `run_operation` and `graphql_query` as served (each needs the `data:read` scope), replacing "`run_operation` is not served yet" (#47, CHAOS-14721). Skill text: `0.4.0 -> 0.4.1` per the release rule.
