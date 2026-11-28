@@ -27,6 +27,10 @@ type fakeOpts struct {
 	rateLimitOnce   bool
 }
 
+type evOut struct {
+	Count int `json:"count" jsonschema:"number of items"`
+}
+
 type echoIn struct {
 	Text string `json:"text" jsonschema:"text to echo"`
 }
@@ -71,8 +75,8 @@ func newFake(t *testing.T, o fakeOpts) *httptest.Server {
 			return res, nil
 		})
 	mcp.AddTool(srv, &mcp.Tool{Name: "source_evidence", Description: "ev"},
-		func(context.Context, *mcp.CallToolRequest, echoIn) (*mcp.CallToolResult, any, error) {
-			return &mcp.CallToolResult{}, nil, nil
+		func(context.Context, *mcp.CallToolRequest, echoIn) (*mcp.CallToolResult, evOut, error) {
+			return &mcp.CallToolResult{}, evOut{}, nil
 		})
 	srv.AddResource(&mcp.Resource{Name: "guide", URI: "acr://guide"},
 		func(context.Context, *mcp.ReadResourceRequest) (*mcp.ReadResourceResult, error) {
@@ -180,6 +184,25 @@ func TestProbeGreen(t *testing.T) {
 	}
 	if d := step(t, r, StepInitialize).Detail; !strings.Contains(d, "via initialize") {
 		t.Errorf("initialize detail = %q", d)
+	}
+}
+
+func TestProbeKeepsOutputSchema(t *testing.T) {
+	ts := newFake(t, fakeOpts{})
+	s := pin(t, ts)
+	pinned := false
+	for _, tool := range s.Tools {
+		if tool.Name == "source_evidence" && tool.OutputSchema != nil {
+			pinned = true
+		}
+	}
+	if !pinned {
+		t.Fatal("fixture: pinned snapshot has no output schema for source_evidence")
+	}
+	r := run(t, cfg(ts, s))
+	wantOnlyFailing(t, r)
+	if d := step(t, r, StepContract).Detail; strings.Contains(d, "output schema removed") {
+		t.Errorf("contract detail = %q", d)
 	}
 }
 
