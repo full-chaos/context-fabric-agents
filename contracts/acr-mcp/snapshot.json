@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-11-28T13:53:18Z",
+  "captured_at": "2026-11-29T00:05:25Z",
   "host": "mcp.fullchaos.dev",
   "negotiations": [
     {
@@ -133,7 +133,7 @@
   "server_info": {
     "name": "dev-health-acr-mcp",
     "title": "Dev Health ACR",
-    "version": "0.1.1-main.53012e4417bf42e6c90b101036e5b8b676f00cfe"
+    "version": "0.1.1-main.9d67608cb5043a2327f764ada5e6e27957cb3f9f"
   },
   "tools": [
     {
@@ -209,6 +209,10 @@
             "maxLength": 4000,
             "minLength": 1,
             "type": "string"
+          },
+          "include_low_confidence": {
+            "description": "Optional. Whether evidence below the default confidence cutoff may appear in the packet. Omitted or false: the default cutoff applies. true: lower-confidence evidence is eligible, still bounded by budget.max_items and the other budget limits.",
+            "type": "boolean"
           },
           "repository": {
             "additionalProperties": false,
@@ -297,7 +301,7 @@
         "title": "ACR MCP context_for_task Request v1",
         "type": "object"
       },
-      "input_schema_digest": "sha256:e5dffb67feda4c670c92235b1752a380a73bdf38716b364498191ce9c6b4c8a2",
+      "input_schema_digest": "sha256:014883b07126b14ab8b84c4dc7ef04ab1bf7fb7878f37dedb339619320a82cd9",
       "name": "context_for_task",
       "output_schema": {
         "$defs": {
