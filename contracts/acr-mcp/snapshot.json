@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-11-29T00:05:25Z",
+  "captured_at": "2026-11-30T01:43:49Z",
   "host": "mcp.fullchaos.dev",
   "negotiations": [
     {
@@ -133,7 +133,7 @@
   "server_info": {
     "name": "dev-health-acr-mcp",
     "title": "Dev Health ACR",
-    "version": "0.1.1-main.9d67608cb5043a2327f764ada5e6e27957cb3f9f"
+    "version": "0.1.1-main.582f57d4871dd4c07a635ca8dc0d12c427e75cc0"
   },
   "tools": [
     {
@@ -8855,6 +8855,96 @@
                         "missing_signals"
                       ]
                     }
+                  },
+                  {
+                    "properties": {
+                      "drivers": {
+                        "contains": {
+                          "properties": {
+                            "signal": {
+                              "const": "investment_mix"
+                            }
+                          },
+                          "required": [
+                            "signal"
+                          ]
+                        },
+                        "maxContains": 1,
+                        "minContains": 0
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "drivers": {
+                        "contains": {
+                          "properties": {
+                            "signal": {
+                              "const": "health.compounding_risk"
+                            }
+                          },
+                          "required": [
+                            "signal"
+                          ]
+                        },
+                        "maxContains": 1,
+                        "minContains": 0
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "drivers": {
+                        "contains": {
+                          "properties": {
+                            "signal": {
+                              "const": "operational_deficiencies.severity"
+                            }
+                          },
+                          "required": [
+                            "signal"
+                          ]
+                        },
+                        "maxContains": 1,
+                        "minContains": 0
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "drivers": {
+                        "contains": {
+                          "properties": {
+                            "signal": {
+                              "const": "readiness.coverage_gap"
+                            }
+                          },
+                          "required": [
+                            "signal"
+                          ]
+                        },
+                        "maxContains": 1,
+                        "minContains": 0
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "drivers": {
+                        "contains": {
+                          "properties": {
+                            "signal": {
+                              "const": "workload.forecast_pressure"
+                            }
+                          },
+                          "required": [
+                            "signal"
+                          ]
+                        },
+                        "maxContains": 1,
+                        "minContains": 0
+                      }
+                    }
                   }
                 ],
                 "properties": {
@@ -9152,6 +9242,49 @@
                           }
                         ]
                       }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "threshold_labels": {
+                        "contains": {
+                          "enum": [
+                            "investment_mix.mix_shift_toward_operational",
+                            "investment_mix.mix_shift_toward_feature",
+                            "investment_mix.mix_shift_other"
+                          ]
+                        },
+                        "maxContains": 1,
+                        "minContains": 0
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "threshold_labels": {
+                          "contains": {
+                            "enum": [
+                              "investment_mix.mix_shift_toward_operational",
+                              "investment_mix.mix_shift_toward_feature",
+                              "investment_mix.mix_shift_other"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "threshold_labels"
+                      ]
+                    },
+                    "then": {
+                      "properties": {
+                        "window": {
+                          "const": "current_vs_prior"
+                        }
+                      },
+                      "required": [
+                        "window"
+                      ]
                     }
                   }
                 ],
@@ -14300,7 +14433,7 @@
         "title": "ACR MCP investigate_question Response v1",
         "type": "object"
       },
-      "output_schema_digest": "sha256:82b33db21bf7cf3edd0d88aadd456019c96845cb430ed4d4810a1f74b2151e63"
+      "output_schema_digest": "sha256:15dae8124747dba9ceb9993796c274e6ce99e2a54c8ec0a61ae1578991246802"
     },
     {
       "description_digest": "sha256:e1ed8f56d02abe08a3dc7c99c25b97c7cfde72ea27c0fb618e4cb3f461e38d9c",
@@ -20296,6 +20429,96 @@
                         "missing_signals"
                       ]
                     }
+                  },
+                  {
+                    "properties": {
+                      "drivers": {
+                        "contains": {
+                          "properties": {
+                            "signal": {
+                              "const": "investment_mix"
+                            }
+                          },
+                          "required": [
+                            "signal"
+                          ]
+                        },
+                        "maxContains": 1,
+                        "minContains": 0
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "drivers": {
+                        "contains": {
+                          "properties": {
+                            "signal": {
+                              "const": "health.compounding_risk"
+                            }
+                          },
+                          "required": [
+                            "signal"
+                          ]
+                        },
+                        "maxContains": 1,
+                        "minContains": 0
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "drivers": {
+                        "contains": {
+                          "properties": {
+                            "signal": {
+                              "const": "operational_deficiencies.severity"
+                            }
+                          },
+                          "required": [
+                            "signal"
+                          ]
+                        },
+                        "maxContains": 1,
+                        "minContains": 0
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "drivers": {
+                        "contains": {
+                          "properties": {
+                            "signal": {
+                              "const": "readiness.coverage_gap"
+                            }
+                          },
+                          "required": [
+                            "signal"
+                          ]
+                        },
+                        "maxContains": 1,
+                        "minContains": 0
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "drivers": {
+                        "contains": {
+                          "properties": {
+                            "signal": {
+                              "const": "workload.forecast_pressure"
+                            }
+                          },
+                          "required": [
+                            "signal"
+                          ]
+                        },
+                        "maxContains": 1,
+                        "minContains": 0
+                      }
+                    }
                   }
                 ],
                 "properties": {
@@ -20593,6 +20816,49 @@
                           }
                         ]
                       }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "threshold_labels": {
+                        "contains": {
+                          "enum": [
+                            "investment_mix.mix_shift_toward_operational",
+                            "investment_mix.mix_shift_toward_feature",
+                            "investment_mix.mix_shift_other"
+                          ]
+                        },
+                        "maxContains": 1,
+                        "minContains": 0
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "threshold_labels": {
+                          "contains": {
+                            "enum": [
+                              "investment_mix.mix_shift_toward_operational",
+                              "investment_mix.mix_shift_toward_feature",
+                              "investment_mix.mix_shift_other"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "threshold_labels"
+                      ]
+                    },
+                    "then": {
+                      "properties": {
+                        "window": {
+                          "const": "current_vs_prior"
+                        }
+                      },
+                      "required": [
+                        "window"
+                      ]
                     }
                   }
                 ],
@@ -25741,7 +26007,7 @@
         "title": "ACR MCP investigate_question Response v1",
         "type": "object"
       },
-      "output_schema_digest": "sha256:82b33db21bf7cf3edd0d88aadd456019c96845cb430ed4d4810a1f74b2151e63"
+      "output_schema_digest": "sha256:15dae8124747dba9ceb9993796c274e6ce99e2a54c8ec0a61ae1578991246802"
     },
     {
       "description_digest": "sha256:3ca7362b6b14f4f31e09224b076129e453978ea6349997a476d6e806ab338c40",
@@ -27418,6 +27684,96 @@
                         "missing_signals"
                       ]
                     }
+                  },
+                  {
+                    "properties": {
+                      "drivers": {
+                        "contains": {
+                          "properties": {
+                            "signal": {
+                              "const": "investment_mix"
+                            }
+                          },
+                          "required": [
+                            "signal"
+                          ]
+                        },
+                        "maxContains": 1,
+                        "minContains": 0
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "drivers": {
+                        "contains": {
+                          "properties": {
+                            "signal": {
+                              "const": "health.compounding_risk"
+                            }
+                          },
+                          "required": [
+                            "signal"
+                          ]
+                        },
+                        "maxContains": 1,
+                        "minContains": 0
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "drivers": {
+                        "contains": {
+                          "properties": {
+                            "signal": {
+                              "const": "operational_deficiencies.severity"
+                            }
+                          },
+                          "required": [
+                            "signal"
+                          ]
+                        },
+                        "maxContains": 1,
+                        "minContains": 0
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "drivers": {
+                        "contains": {
+                          "properties": {
+                            "signal": {
+                              "const": "readiness.coverage_gap"
+                            }
+                          },
+                          "required": [
+                            "signal"
+                          ]
+                        },
+                        "maxContains": 1,
+                        "minContains": 0
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "drivers": {
+                        "contains": {
+                          "properties": {
+                            "signal": {
+                              "const": "workload.forecast_pressure"
+                            }
+                          },
+                          "required": [
+                            "signal"
+                          ]
+                        },
+                        "maxContains": 1,
+                        "minContains": 0
+                      }
+                    }
                   }
                 ],
                 "properties": {
@@ -27715,6 +28071,49 @@
                           }
                         ]
                       }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "threshold_labels": {
+                        "contains": {
+                          "enum": [
+                            "investment_mix.mix_shift_toward_operational",
+                            "investment_mix.mix_shift_toward_feature",
+                            "investment_mix.mix_shift_other"
+                          ]
+                        },
+                        "maxContains": 1,
+                        "minContains": 0
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "threshold_labels": {
+                          "contains": {
+                            "enum": [
+                              "investment_mix.mix_shift_toward_operational",
+                              "investment_mix.mix_shift_toward_feature",
+                              "investment_mix.mix_shift_other"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "threshold_labels"
+                      ]
+                    },
+                    "then": {
+                      "properties": {
+                        "window": {
+                          "const": "current_vs_prior"
+                        }
+                      },
+                      "required": [
+                        "window"
+                      ]
                     }
                   }
                 ],
@@ -32802,7 +33201,7 @@
         "title": "ACR MCP investigation_result Response v1",
         "type": "object"
       },
-      "output_schema_digest": "sha256:8b0bd6fab45c60251dd5ff1f24ac83d4567bcd5cb42a564de83ca59c2c97b1de"
+      "output_schema_digest": "sha256:9beb12f50b1f23eac930de823d09b6abada2661b68431949cbe26085a7a871ea"
     },
     {
       "description_digest": "sha256:2da7cbbe9a0a85b89103d5a70ed2358287465dd24b1514c035f75658ed7c49a7",
