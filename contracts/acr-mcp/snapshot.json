@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-11-30T01:43:49Z",
+  "captured_at": "2026-11-30T17:56:26Z",
   "host": "mcp.fullchaos.dev",
   "negotiations": [
     {
@@ -133,7 +133,7 @@
   "server_info": {
     "name": "dev-health-acr-mcp",
     "title": "Dev Health ACR",
-    "version": "0.1.1-main.582f57d4871dd4c07a635ca8dc0d12c427e75cc0"
+    "version": "0.1.1-main.1a092852ea801f3e42a9cecbc59b270cec3e3fde"
   },
   "tools": [
     {
@@ -4214,6 +4214,15 @@
                     "maxLength": 2000,
                     "type": "string"
                   },
+                  "rejection_class": {
+                    "description": "Open vocabulary; documented values: grounding, format, citation. The coarse class of the rule that rejected the last draft; present only on a synthesis_model_failed detail whose failure_class is synthesis_rejected. A client must tolerate values it does not know.",
+                    "type": "string",
+                    "x-documented-values": [
+                      "grounding",
+                      "format",
+                      "citation"
+                    ]
+                  },
                   "retry_hint": {
                     "description": "Open vocabulary; documented values: retry_may_succeed, retry_unlikely_to_help. A client must tolerate values it does not know.",
                     "type": "string",
@@ -9942,6 +9951,15 @@
                     "maxLength": 2000,
                     "type": "string"
                   },
+                  "rejection_class": {
+                    "description": "Open vocabulary; documented values: grounding, format, citation. The coarse class of the rule that rejected the last draft; present only on a synthesis_model_failed detail whose failure_class is synthesis_rejected. A client must tolerate values it does not know.",
+                    "type": "string",
+                    "x-documented-values": [
+                      "grounding",
+                      "format",
+                      "citation"
+                    ]
+                  },
                   "retry_hint": {
                     "description": "Open vocabulary; documented values: retry_may_succeed, retry_unlikely_to_help. A client must tolerate values it does not know.",
                     "type": "string",
@@ -14433,7 +14451,7 @@
         "title": "ACR MCP investigate_question Response v1",
         "type": "object"
       },
-      "output_schema_digest": "sha256:15dae8124747dba9ceb9993796c274e6ce99e2a54c8ec0a61ae1578991246802"
+      "output_schema_digest": "sha256:eb0be667547151c26062d2d00d01318a1e5bcc5e37f6a46ed76ee1c1e2b97eed"
     },
     {
       "description_digest": "sha256:e1ed8f56d02abe08a3dc7c99c25b97c7cfde72ea27c0fb618e4cb3f461e38d9c",
@@ -15788,6 +15806,15 @@
                     "maxLength": 2000,
                     "type": "string"
                   },
+                  "rejection_class": {
+                    "description": "Open vocabulary; documented values: grounding, format, citation. The coarse class of the rule that rejected the last draft; present only on a synthesis_model_failed detail whose failure_class is synthesis_rejected. A client must tolerate values it does not know.",
+                    "type": "string",
+                    "x-documented-values": [
+                      "grounding",
+                      "format",
+                      "citation"
+                    ]
+                  },
                   "retry_hint": {
                     "description": "Open vocabulary; documented values: retry_may_succeed, retry_unlikely_to_help. A client must tolerate values it does not know.",
                     "type": "string",
@@ -21516,6 +21543,15 @@
                     "maxLength": 2000,
                     "type": "string"
                   },
+                  "rejection_class": {
+                    "description": "Open vocabulary; documented values: grounding, format, citation. The coarse class of the rule that rejected the last draft; present only on a synthesis_model_failed detail whose failure_class is synthesis_rejected. A client must tolerate values it does not know.",
+                    "type": "string",
+                    "x-documented-values": [
+                      "grounding",
+                      "format",
+                      "citation"
+                    ]
+                  },
                   "retry_hint": {
                     "description": "Open vocabulary; documented values: retry_may_succeed, retry_unlikely_to_help. A client must tolerate values it does not know.",
                     "type": "string",
@@ -26007,7 +26043,7 @@
         "title": "ACR MCP investigate_question Response v1",
         "type": "object"
       },
-      "output_schema_digest": "sha256:15dae8124747dba9ceb9993796c274e6ce99e2a54c8ec0a61ae1578991246802"
+      "output_schema_digest": "sha256:eb0be667547151c26062d2d00d01318a1e5bcc5e37f6a46ed76ee1c1e2b97eed"
     },
     {
       "description_digest": "sha256:3ca7362b6b14f4f31e09224b076129e453978ea6349997a476d6e806ab338c40",
@@ -28770,6 +28806,15 @@
                   "raw": {
                     "maxLength": 2000,
                     "type": "string"
+                  },
+                  "rejection_class": {
+                    "description": "Open vocabulary; documented values: grounding, format, citation. The coarse class of the rule that rejected the last draft; present only on a synthesis_model_failed detail whose failure_class is synthesis_rejected. A client must tolerate values it does not know.",
+                    "type": "string",
+                    "x-documented-values": [
+                      "grounding",
+                      "format",
+                      "citation"
+                    ]
                   },
                   "retry_hint": {
                     "description": "Open vocabulary; documented values: retry_may_succeed, retry_unlikely_to_help. A client must tolerate values it does not know.",
@@ -33201,7 +33246,7 @@
         "title": "ACR MCP investigation_result Response v1",
         "type": "object"
       },
-      "output_schema_digest": "sha256:9beb12f50b1f23eac930de823d09b6abada2661b68431949cbe26085a7a871ea"
+      "output_schema_digest": "sha256:324c0fefa7cb3340beffaaa6c9280a6b8276beebc22afc797f5fbb439151d502"
     },
     {
       "description_digest": "sha256:2da7cbbe9a0a85b89103d5a70ed2358287465dd24b1514c035f75658ed7c49a7",
