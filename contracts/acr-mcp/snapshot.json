@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-11-30T17:56:26Z",
+  "captured_at": "2026-12-03T15:32:04Z",
   "host": "mcp.fullchaos.dev",
   "negotiations": [
     {
@@ -133,7 +133,7 @@
   "server_info": {
     "name": "dev-health-acr-mcp",
     "title": "Dev Health ACR",
-    "version": "0.1.1-main.1a092852ea801f3e42a9cecbc59b270cec3e3fde"
+    "version": "0.1.1-main.fc5313ce4b2352d9a88c59ceb917dbf72c3b9d83"
   },
   "tools": [
     {
@@ -1846,6 +1846,10 @@
                 "description": "The relationship types.",
                 "items": {
                   "properties": {
+                    "description": {
+                      "description": "What an edge of this type means when its end kinds alone do not say. Absent for most types.",
+                      "type": "string"
+                    },
                     "produced": {
                       "description": "False when no source of this build writes the type.",
                       "type": "boolean"
@@ -2210,7 +2214,7 @@
         "title": "ACR MCP data_catalog Response v1",
         "type": "object"
       },
-      "output_schema_digest": "sha256:f569ff98b0af523ba1ae0f184d905cbd482a64ae42cb87feed6c4b5054f81e11"
+      "output_schema_digest": "sha256:0ee50722c41ab800e10ad2ed3ad189861abdc8267bb34e2a4fc351e5ed6a6bad"
     },
     {
       "description_digest": "sha256:9d513561305a570d2b83b6b80642f7bf8ba1c7038a32cb5a209112d373c77763",
@@ -34246,6 +34250,14 @@
                   "description": "BLOCKS edges only. True when the blocking (from) end is not done or canceled; false when it is. Absent when that end's status is unknown.",
                   "type": "boolean"
                 },
+                "basis": {
+                  "description": "OWNED_BY_TEAM edges only. ownership: the from end is a project or a repository the team owns. attribution: the from end is a work item attributed to the team (attribution, not ownership). Absent on every other type. Open vocabulary; documented values: ownership, attribution. A client must tolerate values it does not know.",
+                  "type": "string",
+                  "x-documented-values": [
+                    "ownership",
+                    "attribution"
+                  ]
+                },
                 "fact": {
                   "description": "Source text that states the relation. Untrusted.",
                   "type": "string"
@@ -34674,7 +34686,7 @@
         "title": "ACR MCP read_relationships Response v1",
         "type": "object"
       },
-      "output_schema_digest": "sha256:405edd9b1ff16622dfa8179731702b7a040e32c193cd560470876ed142bc283f"
+      "output_schema_digest": "sha256:7629e42f7b75deb11accbec488283f3373203d341fd6bf82be743fcfc12c206e"
     },
     {
       "description_digest": "sha256:8081e0ea54e0f403b412d89ec1aef12eb170a8b005d7795117ca724dc2b77612",
