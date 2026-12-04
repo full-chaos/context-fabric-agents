@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-03T15:32:04Z",
+  "captured_at": "2026-12-04T11:57:27Z",
   "host": "mcp.fullchaos.dev",
   "negotiations": [
     {
@@ -133,7 +133,7 @@
   "server_info": {
     "name": "dev-health-acr-mcp",
     "title": "Dev Health ACR",
-    "version": "0.1.1-main.fc5313ce4b2352d9a88c59ceb917dbf72c3b9d83"
+    "version": "0.1.1-main.115abba45261dbe7f470e091c38e352e0bf9b7b8"
   },
   "tools": [
     {
@@ -173,7 +173,8 @@
                 "description": "Maximum number of ranked context items, 1 to 50. 0 means not set (the default applies).",
                 "maximum": 50,
                 "minimum": 0,
-                "type": "integer"
+                "type": "integer",
+                "x-zero-means-default": true
               },
               "max_output_tokens": {
                 "anyOf": [
@@ -186,7 +187,8 @@
                 ],
                 "description": "Approximate token ceiling for the packet, 500 to 16000. 0 means not set (the default applies).",
                 "maximum": 16000,
-                "type": "integer"
+                "type": "integer",
+                "x-zero-means-default": true
               },
               "max_serialized_bytes": {
                 "anyOf": [
@@ -199,7 +201,8 @@
                 ],
                 "description": "Byte ceiling for the whole serialized response, 8192 to 1048576. Content that does not fit is dropped, never cut mid-document. 0 means not set (the default applies).",
                 "maximum": 1048576,
-                "type": "integer"
+                "type": "integer",
+                "x-zero-means-default": true
               }
             },
             "type": "object"
@@ -289,7 +292,8 @@
                 "description": "How many trailing days of history to consider, from 1 to 365. Optional; omitted uses the service default. 0 means not set (the default applies).",
                 "maximum": 365,
                 "minimum": 0,
-                "type": "integer"
+                "type": "integer",
+                "x-zero-means-default": true
               }
             },
             "type": "object"
@@ -301,7 +305,7 @@
         "title": "ACR MCP context_for_task Request v1",
         "type": "object"
       },
-      "input_schema_digest": "sha256:014883b07126b14ab8b84c4dc7ef04ab1bf7fb7878f37dedb339619320a82cd9",
+      "input_schema_digest": "sha256:123949f21e2e699d7c69a824a41c64a094e8983a4b18600ab179f2cc09740b1d",
       "name": "context_for_task",
       "output_schema": {
         "$defs": {
@@ -2326,7 +2330,8 @@
             "description": "Page size, 1 to 200. The default is 25. A larger value is refused. 0 means not set (the default applies).",
             "maximum": 200,
             "minimum": 0,
-            "type": "integer"
+            "type": "integer",
+            "x-zero-means-default": true
           },
           "owned_by": {
             "description": "owned_by mode: the canonical_id of a team (copy it from another answer; never build one). Returns the repositories and projects the team owns now, each through the edge gate. A team you may not read gives the same empty answer as one that does not exist.",
@@ -2344,7 +2349,7 @@
         "title": "ACR MCP find_subjects Request v1",
         "type": "object"
       },
-      "input_schema_digest": "sha256:872c24d43b9fcd5b453effa9aee0eee06786b18ced7573b3720bcae427ae588e",
+      "input_schema_digest": "sha256:8d3ab36bff5d653ce4489fd0aff303d62063ccc74ffbb1d5a048635b47457667",
       "name": "find_subjects",
       "output_schema": {
         "$id": "https://contracts.fullchaos.dev/acr/v1/mcp_find_subjects_response.v1.schema.json",
@@ -2588,7 +2593,8 @@
             "description": "Upper bound for the size of the returned data in bytes. 0 or absent means the default, 32768; the largest is 262144. Data over the bound is refused with response_budget, never cut: select fewer fields or ask for less instead.",
             "maximum": 262144,
             "minimum": 0,
-            "type": "integer"
+            "type": "integer",
+            "x-zero-means-default": true
           },
           "query": {
             "description": "The GraphQL query text: exactly one query operation over the root fields data_catalog (if listed) section schema lists, selecting only listed fields, at most 8192 bytes. Repository and team ids are canonical ids taken from find_subjects (if listed) or from a response: never build one.",
@@ -2608,7 +2614,7 @@
         "title": "ACR MCP graphql_query Request v1",
         "type": "object"
       },
-      "input_schema_digest": "sha256:4ac98b6fe59f95f0fa5e2180e7c49ebf8a33608155772fedbd27d3531d1d2470",
+      "input_schema_digest": "sha256:d4b8c7c14445776259ed4d388dff0e6de1bd7bf584b6dce01d9eca038a6fb541",
       "name": "graphql_query",
       "output_schema": {
         "$id": "https://contracts.fullchaos.dev/acr/v1/mcp_graphql_query_response.v1.schema.json",
@@ -3160,19 +3166,22 @@
                 "description": "Maximum number of members to list when the answer is about a cohort, 1 to 250. 0 means not set (the default applies). A listed member uses one evidence reference, so a client that wants every member also raises max_evidence_refs.",
                 "maximum": 250,
                 "minimum": 0,
-                "type": "integer"
+                "type": "integer",
+                "x-zero-means-default": true
               },
               "max_drivers": {
                 "description": "Maximum number of principal drivers to return, 1 to 50. 0 means not set (the default applies).",
                 "maximum": 50,
                 "minimum": 0,
-                "type": "integer"
+                "type": "integer",
+                "x-zero-means-default": true
               },
               "max_evidence_refs": {
                 "description": "Maximum number of evidence references to return, 1 to 500. 0 means not set (the default applies).",
                 "maximum": 500,
                 "minimum": 0,
-                "type": "integer"
+                "type": "integer",
+                "x-zero-means-default": true
               },
               "max_serialized_bytes": {
                 "anyOf": [
@@ -3185,7 +3194,8 @@
                 ],
                 "description": "Byte ceiling for the whole serialized response, 8192 to 1048576. Content that does not fit is dropped, never truncated into invalid JSON. 0 means not set (the default applies).",
                 "maximum": 1048576,
-                "type": "integer"
+                "type": "integer",
+                "x-zero-means-default": true
               }
             },
             "type": "object"
@@ -3682,7 +3692,7 @@
         "title": "ACR MCP investigate_question Request v1",
         "type": "object"
       },
-      "input_schema_digest": "sha256:7259a230ab38cbd5b65a9bd102ad8905405d0eece80faa2c8c73fba22301135e",
+      "input_schema_digest": "sha256:97d8bd7fa7f0b3772e385e414c53871aa8c8cdfec3f04cd4a0d6429c7565cef5",
       "name": "investigate_question",
       "output_schema": {
         "$defs": {
@@ -14643,19 +14653,22 @@
                 "description": "Maximum number of members to list when the answer is about a cohort, 1 to 250. 0 means not set (the default applies). A listed member uses one evidence reference, so a client that wants every member also raises max_evidence_refs.",
                 "maximum": 250,
                 "minimum": 0,
-                "type": "integer"
+                "type": "integer",
+                "x-zero-means-default": true
               },
               "max_drivers": {
                 "description": "Maximum number of principal drivers to return, 1 to 50. 0 means not set (the default applies).",
                 "maximum": 50,
                 "minimum": 0,
-                "type": "integer"
+                "type": "integer",
+                "x-zero-means-default": true
               },
               "max_evidence_refs": {
                 "description": "Maximum number of evidence references to return, 1 to 500. 0 means not set (the default applies).",
                 "maximum": 500,
                 "minimum": 0,
-                "type": "integer"
+                "type": "integer",
+                "x-zero-means-default": true
               },
               "max_serialized_bytes": {
                 "anyOf": [
@@ -14668,7 +14681,8 @@
                 ],
                 "description": "Byte ceiling for the whole serialized response, 8192 to 1048576. Content that does not fit is dropped, never truncated into invalid JSON. 0 means not set (the default applies).",
                 "maximum": 1048576,
-                "type": "integer"
+                "type": "integer",
+                "x-zero-means-default": true
               }
             },
             "type": "object"
@@ -15274,7 +15288,7 @@
         "title": "ACR MCP investigate_with_interpretation Request v1",
         "type": "object"
       },
-      "input_schema_digest": "sha256:a4e4430d5356153ff40e7445935712adb367b9a2c7d746c88f820faf6b6b9ae7",
+      "input_schema_digest": "sha256:a8f9ab54379fbef6a297e5cf05ac7b9feb37c7d24f5759fc5a83d9b10e5c65f5",
       "name": "investigate_with_interpretation",
       "output_schema": {
         "$defs": {
@@ -33303,7 +33317,8 @@
             "default": 65536,
             "description": "Bound on the serialized response, 4096 to 262144. 0 or absent means the default, 65536. Facts over the bound are left out and named in truncation; coverage is never cut.",
             "maximum": 262144,
-            "type": "integer"
+            "type": "integer",
+            "x-zero-means-default": true
           },
           "subjects": {
             "description": "Canonical subjects to read (1 to 25), as returned by other tools. A subject you may not read and one that does not exist give the same answer.",
@@ -33363,6 +33378,16 @@
           "window": {
             "additionalProperties": false,
             "description": "Time window. Omit it and each kind answers over its own default period; the response says so.",
+            "if": {
+              "properties": {
+                "mode": {
+                  "const": "trailing"
+                }
+              },
+              "required": [
+                "mode"
+              ]
+            },
             "properties": {
               "as_of": {
                 "description": "Point in time, not in the future. Only with mode as_of.",
@@ -33370,7 +33395,7 @@
                 "type": "string"
               },
               "days": {
-                "description": "Trailing days. Only with mode trailing. The widest window one read takes depends on the kind: read it from data_catalog (if listed) facts.kinds[].max_window_days before choosing days (a read naming several kinds is held to the smallest maximum). 0 means not set, the same as leaving it out: a trailing window needs days from 1 to the maximum of the kinds asked.",
+                "description": "Trailing days. Only with mode trailing. The widest window one read takes depends on the kind: read it from data_catalog (if listed) facts.kinds[].max_window_days before choosing days (a read naming several kinds is held to the smallest maximum). A trailing window needs days from 1 to the maximum of the kinds asked; 0 is refused. In the other modes days takes nothing, and 0 is accepted as absent.",
                 "maximum": 365,
                 "minimum": 0,
                 "type": "integer"
@@ -33398,6 +33423,16 @@
             "required": [
               "mode"
             ],
+            "then": {
+              "properties": {
+                "days": {
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "days"
+              ]
+            },
             "type": "object"
           }
         },
@@ -33408,7 +33443,7 @@
         "title": "ACR MCP read_facts Request v1",
         "type": "object"
       },
-      "input_schema_digest": "sha256:c775e5d8169ab25e08634f9f4abf268e7ec78a153570a7bbc4889d9f6c415563",
+      "input_schema_digest": "sha256:f41a4064ee51541508979f89d6d7034376cc84d8e3d6ab09c48510eb30640f4b",
       "name": "read_facts",
       "output_schema": {
         "$defs": {
@@ -34082,7 +34117,8 @@
             "description": "1 reads the subject's own edges; 2 also reads the edges of its visible neighbours. Default 1. 0 means not set (the default applies).",
             "maximum": 2,
             "minimum": 0,
-            "type": "integer"
+            "type": "integer",
+            "x-zero-means-default": true
           },
           "direction": {
             "description": "out follows edges that leave the subject, in follows edges that arrive at it, both follows either. Default both.",
@@ -34096,7 +34132,8 @@
             "description": "Edges per page (1 to 100). Default 50. 0 means not set (the default applies).",
             "maximum": 100,
             "minimum": 0,
-            "type": "integer"
+            "type": "integer",
+            "x-zero-means-default": true
           },
           "subject": {
             "additionalProperties": false,
@@ -34151,7 +34188,7 @@
         "title": "ACR MCP read_relationships Request v1",
         "type": "object"
       },
-      "input_schema_digest": "sha256:a9e743590e855b370edc35ec666443988d8ca2c281c39e1914edc828fe8c0820",
+      "input_schema_digest": "sha256:a61ef228bacf67fcdc1eece69c6b820ca80cf553a27406554e3642bd7036417f",
       "name": "read_relationships",
       "output_schema": {
         "$id": "https://contracts.fullchaos.dev/acr/v1/mcp_read_relationships_response.v1.schema.json",
@@ -34714,7 +34751,8 @@
             "description": "Upper bound for the size of the returned data in bytes. 0 or absent means the default, 32768; the largest is 262144. An operation with one list of rows and a limit variable is cut to the whole rows that fit, and page.cut says how many rows were returned of how many were read and, when every row fits the largest max_bytes, what size returns every row. An operation with several lists is cut the same way only when the catalogue declares its primary_list, with or without a limit variable: that list is cut, the other lists are carried whole, or emptied and named in page.cut when not even one row fits beside them. A list that says what the answer cannot see, such as a caveat list, is never emptied: such an answer is refused instead. Any other data over the bound is refused with response_budget, never cut: ask for less (a shorter window, a lower limit) instead.",
             "maximum": 262144,
             "minimum": 0,
-            "type": "integer"
+            "type": "integer",
+            "x-zero-means-default": true
           },
           "operation": {
             "description": "The operation name exactly as data_catalog (if listed) lists it, for example compoundingRisk, hotspots, securityOverview, catalogValues or capacityForecasts. An unknown name is refused.",
@@ -34735,7 +34773,7 @@
         "title": "ACR MCP run_operation Request v1",
         "type": "object"
       },
-      "input_schema_digest": "sha256:399878084f50d56e18bf3a9b76d10b07e4f9a7ae6e547a3f5f82d21ce6d343c1",
+      "input_schema_digest": "sha256:b7ace6494690daaa5f3ded76a8ea1f0bf5a315445f9157a50e3563d076b81f49",
       "name": "run_operation",
       "output_schema": {
         "$id": "https://contracts.fullchaos.dev/acr/v1/mcp_run_operation_response.v1.schema.json",
