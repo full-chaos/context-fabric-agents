@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-04T11:57:27Z",
+  "captured_at": "2026-12-12T05:25:12Z",
   "host": "mcp.fullchaos.dev",
   "negotiations": [
     {
@@ -133,7 +133,7 @@
   "server_info": {
     "name": "dev-health-acr-mcp",
     "title": "Dev Health ACR",
-    "version": "0.1.1-main.115abba45261dbe7f470e091c38e352e0bf9b7b8"
+    "version": "0.1.1-main.3914457e8e49600b18bd554111f1b4553ab8e289"
   },
   "tools": [
     {
@@ -6685,6 +6685,12 @@
                     "minLength": 1,
                     "type": "string"
                   },
+                  "commit_gate_version": {
+                    "description": "The commit gate the service ran when it stored this result, so a reader can tell a result stored after the gate from one stored before it. Set on a read of a stored result by its id, on every surface that serves one. Optional: absent for a result stored before the commit gate existed, and on an answer that has not been stored and read back.",
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
                   "contract_version": {
                     "maxLength": 256,
                     "minLength": 1,
@@ -13216,6 +13222,12 @@
                     "minLength": 1,
                     "type": "string"
                   },
+                  "commit_gate_version": {
+                    "description": "The commit gate the service ran when it stored this result, so a reader can tell a result stored after the gate from one stored before it. Set on a read of a stored result by its id, on every surface that serves one. Optional: absent for a result stored before the commit gate existed, and on an answer that has not been stored and read back.",
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
                   "contract_version": {
                     "maxLength": 256,
                     "minLength": 1,
@@ -14465,7 +14477,7 @@
         "title": "ACR MCP investigate_question Response v1",
         "type": "object"
       },
-      "output_schema_digest": "sha256:eb0be667547151c26062d2d00d01318a1e5bcc5e37f6a46ed76ee1c1e2b97eed"
+      "output_schema_digest": "sha256:2caca388e4d121305d0e6ff8bb5fa9f11e3346617b45744fa44c1c0ee82cd7a7"
     },
     {
       "description_digest": "sha256:e1ed8f56d02abe08a3dc7c99c25b97c7cfde72ea27c0fb618e4cb3f461e38d9c",
@@ -18281,6 +18293,12 @@
                     "minLength": 1,
                     "type": "string"
                   },
+                  "commit_gate_version": {
+                    "description": "The commit gate the service ran when it stored this result, so a reader can tell a result stored after the gate from one stored before it. Set on a read of a stored result by its id, on every surface that serves one. Optional: absent for a result stored before the commit gate existed, and on an answer that has not been stored and read back.",
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
                   "contract_version": {
                     "maxLength": 256,
                     "minLength": 1,
@@ -24812,6 +24830,12 @@
                     "minLength": 1,
                     "type": "string"
                   },
+                  "commit_gate_version": {
+                    "description": "The commit gate the service ran when it stored this result, so a reader can tell a result stored after the gate from one stored before it. Set on a read of a stored result by its id, on every surface that serves one. Optional: absent for a result stored before the commit gate existed, and on an answer that has not been stored and read back.",
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
                   "contract_version": {
                     "maxLength": 256,
                     "minLength": 1,
@@ -26061,7 +26085,7 @@
         "title": "ACR MCP investigate_question Response v1",
         "type": "object"
       },
-      "output_schema_digest": "sha256:eb0be667547151c26062d2d00d01318a1e5bcc5e37f6a46ed76ee1c1e2b97eed"
+      "output_schema_digest": "sha256:2caca388e4d121305d0e6ff8bb5fa9f11e3346617b45744fa44c1c0ee82cd7a7"
     },
     {
       "description_digest": "sha256:3ca7362b6b14f4f31e09224b076129e453978ea6349997a476d6e806ab338c40",
@@ -32076,6 +32100,12 @@
                     "minLength": 1,
                     "type": "string"
                   },
+                  "commit_gate_version": {
+                    "description": "The commit gate the service ran when it stored this result, so a reader can tell a result stored after the gate from one stored before it. Set on a read of a stored result by its id, on every surface that serves one. Optional: absent for a result stored before the commit gate existed, and on an answer that has not been stored and read back.",
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
                   "contract_version": {
                     "maxLength": 256,
                     "minLength": 1,
@@ -33264,7 +33294,7 @@
         "title": "ACR MCP investigation_result Response v1",
         "type": "object"
       },
-      "output_schema_digest": "sha256:324c0fefa7cb3340beffaaa6c9280a6b8276beebc22afc797f5fbb439151d502"
+      "output_schema_digest": "sha256:d932df550d9f9a86ff9364dc690d363aaf812af17262e5f3465bc2533a21c5c6"
     },
     {
       "description_digest": "sha256:2da7cbbe9a0a85b89103d5a70ed2358287465dd24b1514c035f75658ed7c49a7",
