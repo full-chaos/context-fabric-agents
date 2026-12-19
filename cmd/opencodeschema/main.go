@@ -16,19 +16,23 @@
 //	2  the schema could not be fetched or parsed (network, HTTP status, or
 //	   the document itself is not a schema). The caller decides what a 2
 //	   means; it must never be treated the same as a pass.
+//
+// The vendor schema uses ECMAScript regular expressions (for example
+// lookahead), which Go's RE2 regexp package cannot compile. Patterns are
+// compiled with regexp2 in ECMAScript mode so they are checked as written.
 package main
 
 import (
-	"encoding/json"
+	"bytes"
 	"flag"
 	"fmt"
 	"io"
 	"net/http"
-	"net/url"
 	"os"
 	"time"
 
-	"github.com/google/jsonschema-go/jsonschema"
+	"github.com/dlclark/regexp2"
+	"github.com/santhosh-tekuri/jsonschema/v6"
 )
 
 func main() {
@@ -76,59 +80,78 @@ func run(args []string, stdout, stderr io.Writer) int {
 // distinct from a config file failing validation.
 //
 // The vendor schema $refs at least one further remote schema (unrelated to
-// the mcp shape this program cares about); Resolve walks every $ref in the
-// document eagerly, so a Loader that can fetch over HTTP is required even
+// the mcp shape this program cares about); Compile walks every $ref in the
+// document eagerly, so a loader that can fetch over HTTP is required even
 // though this program only ever validates the mcp slice.
-func fetchSchema(rawURL string, timeout time.Duration) (*jsonschema.Resolved, error) {
-	client := &http.Client{Timeout: timeout}
-	fetch := func(u string) ([]byte, error) {
-		resp, err := client.Get(u)
-		if err != nil {
-			return nil, fmt.Errorf("fetch %s: %w", u, err)
-		}
-		defer resp.Body.Close()
-		if resp.StatusCode != http.StatusOK {
-			return nil, fmt.Errorf("fetch %s: HTTP %d", u, resp.StatusCode)
-		}
-		return io.ReadAll(resp.Body)
-	}
-	body, err := fetch(rawURL)
+func fetchSchema(rawURL string, timeout time.Duration) (*jsonschema.Schema, error) {
+	loader := httpLoader{client: &http.Client{Timeout: timeout}}
+	doc, err := loader.Load(rawURL)
 	if err != nil {
 		return nil, err
 	}
-	var schema jsonschema.Schema
-	if err := json.Unmarshal(body, &schema); err != nil {
-		return nil, fmt.Errorf("parse schema from %s: %w", rawURL, err)
+	c := jsonschema.NewCompiler()
+	c.UseLoader(loader)
+	c.UseRegexpEngine(compileECMAScript)
+	if err := c.AddResource(rawURL, doc); err != nil {
+		return nil, fmt.Errorf("add schema from %s: %w", rawURL, err)
 	}
-	loader := func(u *url.URL) (*jsonschema.Schema, error) {
-		remoteBody, err := fetch(u.String())
-		if err != nil {
-			return nil, err
-		}
-		var remote jsonschema.Schema
-		if err := json.Unmarshal(remoteBody, &remote); err != nil {
-			return nil, fmt.Errorf("parse remote schema %s: %w", u, err)
-		}
-		return &remote, nil
-	}
-	rs, err := schema.Resolve(&jsonschema.ResolveOptions{Loader: loader})
+	sch, err := c.Compile(rawURL)
 	if err != nil {
-		return nil, fmt.Errorf("resolve schema from %s: %w", rawURL, err)
+		return nil, fmt.Errorf("compile schema from %s: %w", rawURL, err)
 	}
-	return rs, nil
+	return sch, nil
 }
 
-// validateFile reads path as JSON and validates it against rs. A file that
+type httpLoader struct {
+	client *http.Client
+}
+
+func (l httpLoader) Load(u string) (any, error) {
+	resp, err := l.client.Get(u)
+	if err != nil {
+		return nil, fmt.Errorf("fetch %s: %w", u, err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("fetch %s: HTTP %d", u, resp.StatusCode)
+	}
+	doc, err := jsonschema.UnmarshalJSON(resp.Body)
+	if err != nil {
+		return nil, fmt.Errorf("parse schema from %s: %w", u, err)
+	}
+	return doc, nil
+}
+
+type ecmaRegexp struct {
+	re *regexp2.Regexp
+}
+
+func compileECMAScript(s string) (jsonschema.Regexp, error) {
+	re, err := regexp2.Compile(s, regexp2.ECMAScript)
+	if err != nil {
+		return nil, err
+	}
+	return ecmaRegexp{re: re}, nil
+}
+
+func (r ecmaRegexp) MatchString(s string) bool {
+	ok, err := r.re.MatchString(s)
+	return err == nil && ok
+}
+
+func (r ecmaRegexp) String() string { return r.re.String() }
+
+// validateFile reads path as JSON and validates it against sch. A file that
 // is not valid JSON, or that the schema rejects, is a validation failure
 // (exit 1), never a "schema unreachable" (exit 2).
-func validateFile(rs *jsonschema.Resolved, path string) error {
+func validateFile(sch *jsonschema.Schema, path string) error {
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return err
 	}
-	var instance any
-	if err := json.Unmarshal(data, &instance); err != nil {
+	instance, err := jsonschema.UnmarshalJSON(bytes.NewReader(data))
+	if err != nil {
 		return fmt.Errorf("invalid JSON: %w", err)
 	}
-	return rs.Validate(instance)
+	return sch.Validate(instance)
 }
