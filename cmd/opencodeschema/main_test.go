@@ -75,6 +75,28 @@ func TestRunRejectsAnUnknownTopLevelKey(t *testing.T) {
 	}
 }
 
+// The live vendor schema has ECMAScript lookahead patterns, which RE2 cannot
+// compile. The schema must still load, and the pattern must still be enforced.
+const lookaheadSchema = `{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "path": {"type": "string", "pattern": "^\\/(?![/\\\\])[^\\\\\\s]*$"}
+  }
+}`
+
+func TestRunCompilesALookaheadPattern(t *testing.T) {
+	srv := serveSchema(t, lookaheadSchema, http.StatusOK)
+	var out, errOut bytes.Buffer
+	if rc := run([]string{"-schema-url", srv.URL, writeFile(t, `{"path": "/v1/models"}`)}, &out, &errOut); rc != 0 {
+		t.Fatalf("rc = %d, want 0; stderr: %s", rc, errOut.String())
+	}
+	errOut.Reset()
+	if rc := run([]string{"-schema-url", srv.URL, writeFile(t, `{"path": "//evil.example"}`)}, &out, &errOut); rc != 1 {
+		t.Fatalf("rc = %d, want 1 (lookahead must reject a leading //); stderr: %s", rc, errOut.String())
+	}
+}
+
 func TestRunRejectsInvalidJSON(t *testing.T) {
 	srv := serveSchema(t, testSchema, http.StatusOK)
 	p := writeFile(t, `{not json`)
@@ -132,8 +154,8 @@ func TestRunAgainstTheRealOpenCodeConfigs(t *testing.T) {
 	srv := serveSchema(t, testSchema, http.StatusOK)
 	root := repoRoot(t)
 	files := []string{
-		"opencode/configs/opencode.bearer.json",
-		"opencode/configs/opencode.oauth.json",
+		"opencode/configs/opencode-v2.bearer.json",
+		"opencode/configs/opencode-v2.oauth.json",
 	}
 	var out, errOut bytes.Buffer
 	args := []string{"-schema-url", srv.URL}

@@ -82,7 +82,7 @@
     {
       "id": "opencode",
       "mode": "static-only",
-      "description": "OpenCode v1/v2 configs: strict JSON parse + doc-derived shape checks in every PR (go test ./...); v1 additionally checked live against https://opencode.ai/config.json (job opencode-schema, CHAOS-6203). OpenCode v1 has no client leg in CI; OpenCode v2 connects live in leg l2-opencode-v2."
+      "description": "OpenCode v1/v2 configs: strict JSON parse + doc-derived shape checks in every PR (go test ./...); v2 additionally checked live against https://opencode.ai/config.json (job opencode-schema, CHAOS-6203, CHAOS-15498). OpenCode v1 has no client leg in CI; OpenCode v2 connects live in leg l2-opencode-v2."
     },
     {
       "id": "cursor",

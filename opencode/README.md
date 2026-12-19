@@ -119,12 +119,13 @@ doc pages: not confirmed.
 - Every file here is strict JSON (no duplicate keys, no unknown fields, no
   trailing data) and matches the doc-derived shape checks in
   `internal/render/validate.go`. Both run in every PR (`go test ./...`).
-- The v1 files additionally validate live against the vendor's own JSON
-  Schema, `https://opencode.ai/config.json`, fetched fresh on every CI run
+- The v2 files additionally validate live against the vendor's own JSON
+  Schema, `https://opencode.ai/config.json` (now the v2 schema; it keeps
+  the v1 `mcp` shape only as deprecated), fetched fresh on every CI run
   (job `opencode-schema` in `.github/workflows/ci.yml`; tool
   `cmd/opencodeschema`). If that schema is unreachable, the job posts a
-  `::warning::` and does not fail the build — never a silent pass. v2 does
-  not declare a `$schema` and has no published schema to check against.
+  `::warning::` and does not fail the build — never a silent pass. v1 is
+  obsolete and is not checked live.
 - No OpenCode client binary parses these files in CI (unlike Codex and
   Claude Code, which do; see `internal/render/README.md`). `legs.json`
   records this leg as `static-only`.

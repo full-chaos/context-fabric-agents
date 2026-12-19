@@ -108,7 +108,7 @@ jobs:
 
   opencode-schema:
     name: opencode-schema
-    # CHAOS-6203. Live check: validates the OpenCode v1 configs against the
+    # CHAOS-6203, CHAOS-15498. Live check: validates the OpenCode v2 configs against the
     # vendor's own published schema (fetched fresh every run, never pinned
     # locally). A schema that cannot be reached is a red note, never a
     # silent pass — see cmd/opencodeschema and opencode/README.md.
@@ -122,11 +122,15 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
-      - name: OpenCode v1 configs match the vendor schema (live, if reachable)
+      # Build first: `go run` reports a child's exit 2 as exit 1, which hid the
+      # "unreachable" path below.
+      - name: Build opencodeschema
+        run: go build -o "$RUNNER_TEMP/opencodeschema" ./cmd/opencodeschema
+      - name: OpenCode v2 configs match the vendor schema (live, if reachable)
         id: live
         run: |
           set +e
-          go run ./cmd/opencodeschema opencode/configs/opencode.bearer.json opencode/configs/opencode.oauth.json
+          "$RUNNER_TEMP/opencodeschema" opencode/configs/opencode-v2.bearer.json opencode/configs/opencode-v2.oauth.json
           rc=$?
           set -e
           if [ "$rc" -eq 2 ]; then
@@ -140,8 +144,8 @@ jobs:
         if: steps.live.outputs.unreachable == '0'
         run: |
           set +e
-          jq '. + {"bogus_top_level_key": true}' opencode/configs/opencode.bearer.json > "$RUNNER_TEMP/bad-opencode.json"
-          go run ./cmd/opencodeschema "$RUNNER_TEMP/bad-opencode.json"
+          jq '. + {"bogus_top_level_key": true}' opencode/configs/opencode-v2.bearer.json > "$RUNNER_TEMP/bad-opencode.json"
+          "$RUNNER_TEMP/opencodeschema" "$RUNNER_TEMP/bad-opencode.json"
           rc=$?
           set -e
           if [ "$rc" -eq 0 ]; then
